@@ -56,7 +56,7 @@ Files and installed packages persist in the sandbox between calls. Python variab
 
 **A cloud browser.** `create_browser` starts a Chromium and returns `cdp_url` and `live_view_url`. Connect any CDP client to `cdp_url`, for example Playwright in a sandbox:
 
-1. `run_command`: `pip install playwright` (connecting over CDP needs no local browser).
+1. `run_command` (timeout 180): `apt-get update && apt-get install -y libatomic1 && pip install playwright`. Connecting over CDP needs no local browser; `libatomic1` is a library Playwright's driver needs that `pt-base` lacks.
 2. `run_python` in the same sandbox:
 
 ```python

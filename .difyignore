@@ -1,0 +1,22 @@
+# Only the files the plugin needs at runtime go into the .difypkg.
+.git/
+.github/
+.gitignore
+.difyignore
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+dist/
+*.difypkg
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,22 @@
+identity:
+  name: delete_browser
+  author: kortix-ai
+  label:
+    en_US: Delete Browser
+description:
+  human:
+    en_US: Delete a Platinum cloud browser. Its CDP and live view links stop working.
+  llm: Delete a Platinum browser started with create_browser. Its cdp_url and live_view_url stop working. Call it when the browser is no longer needed.
+parameters:
+  - name: browser_id
+    type: string
+    required: true
+    label:
+      en_US: Browser ID
+    human_description:
+      en_US: The browser to delete.
+    llm_description: The browser_id returned by create_browser.
+    form: llm
+extra:
+  python:
+    source: tools/delete_browser.py

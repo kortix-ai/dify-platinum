@@ -1,0 +1,43 @@
+identity:
+  name: run_python
+  author: kortix-ai
+  label:
+    en_US: Run Python Code
+description:
+  human:
+    en_US: Run a Python snippet in a Platinum sandbox and return its stdout, stderr and exit code.
+  llm: Run Python 3 code in a Platinum sandbox and return stdout, stderr and the exit code. Print what you need to see. Pass sandbox_id to run in a sandbox from create_sandbox (files and installed packages persist; variables do not carry over between calls); without sandbox_id a temporary sandbox is created for this run and deleted afterwards. Install packages first with run_command (pip install ...) in the same sandbox.
+parameters:
+  - name: code
+    type: string
+    required: true
+    label:
+      en_US: Code
+    human_description:
+      en_US: The Python code to run.
+    llm_description: The Python 3 code to run. Use print() for output; an uncaught exception gives a traceback in stderr and exit code 1.
+    form: llm
+  - name: sandbox_id
+    type: string
+    required: false
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The sandbox to run in. Leave empty to run in a temporary sandbox that is deleted afterwards.
+    llm_description: The sandbox_id returned by create_sandbox. Leave empty to use a temporary sandbox for this single run.
+    form: llm
+  - name: timeout_seconds
+    type: number
+    required: false
+    default: 60
+    min: 1
+    max: 85
+    label:
+      en_US: Timeout (seconds)
+    human_description:
+      en_US: The run is stopped after this many seconds. 1 to 85, default 60.
+    llm_description: Seconds before the run is stopped, 1 to 85. Default 60. For longer jobs, write a script with write_file and start it with run_command.
+    form: llm
+extra:
+  python:
+    source: tools/run_python.py

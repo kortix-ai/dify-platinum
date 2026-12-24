@@ -1,0 +1,48 @@
+identity:
+  name: list_sandboxes
+  author: kortix-ai
+  label:
+    en_US: List Sandboxes
+description:
+  human:
+    en_US: List the sandboxes of your Platinum organization, newest first.
+  llm: List the Platinum sandboxes of the organization, newest first, with id, name, state, template, region and when each one expires. Use it to find a sandbox_id or to check what is still running.
+parameters:
+  - name: state
+    type: select
+    required: false
+    default: any
+    options:
+      - value: any
+        label:
+          en_US: Any
+      - value: running
+        label:
+          en_US: Running
+      - value: stopped
+        label:
+          en_US: Stopped
+      - value: archived
+        label:
+          en_US: Archived
+    label:
+      en_US: State
+    human_description:
+      en_US: Only list sandboxes in this state.
+    llm_description: "Only list sandboxes in this state: any, running, stopped or archived. Default any."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 200
+    label:
+      en_US: Limit
+    human_description:
+      en_US: How many sandboxes to return, 1 to 200. Default 20.
+    llm_description: How many sandboxes to return, 1 to 200. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/list_sandboxes.py

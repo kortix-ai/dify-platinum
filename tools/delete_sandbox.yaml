@@ -1,0 +1,22 @@
+identity:
+  name: delete_sandbox
+  author: kortix-ai
+  label:
+    en_US: Delete Sandbox
+description:
+  human:
+    en_US: Delete a Platinum sandbox and its files. This cannot be undone.
+  llm: Delete a Platinum sandbox and everything in it. This cannot be undone. Call it when a sandbox from create_sandbox is no longer needed.
+parameters:
+  - name: sandbox_id
+    type: string
+    required: true
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The sandbox to delete.
+    llm_description: The sandbox_id to delete.
+    form: llm
+extra:
+  python:
+    source: tools/delete_sandbox.py

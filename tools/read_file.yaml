@@ -1,0 +1,31 @@
+identity:
+  name: read_file
+  author: kortix-ai
+  label:
+    en_US: Read File
+description:
+  human:
+    en_US: Read a file from a Platinum sandbox. Text comes back as text; other files (images, archives) come back as a Dify file.
+  llm: Read a file from a Platinum sandbox. A UTF-8 text file is returned as text (the first 1 MiB); any other file, such as a PNG chart, is returned as a file. Files larger than 10 MiB are refused.
+parameters:
+  - name: sandbox_id
+    type: string
+    required: true
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The sandbox to read from.
+    llm_description: The sandbox_id returned by create_sandbox.
+    form: llm
+  - name: path
+    type: string
+    required: true
+    label:
+      en_US: Path
+    human_description:
+      en_US: File path in the sandbox, for example /root/output.csv. A relative path is resolved against /.
+    llm_description: Absolute file path in the sandbox, for example /root/output.csv.
+    form: llm
+extra:
+  python:
+    source: tools/read_file.py

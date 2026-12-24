@@ -1,0 +1,61 @@
+identity:
+  name: run_command
+  author: kortix-ai
+  label:
+    en_US: Run Command
+description:
+  human:
+    en_US: Run a shell command in a Platinum sandbox and return its stdout, stderr and exit code.
+  llm: Run a shell command (sh -c) in a Platinum sandbox and return stdout, stderr and the exit code. Use it to install packages, run scripts and inspect files. Pass sandbox_id to run in a sandbox from create_sandbox, so files persist between calls; without sandbox_id a temporary sandbox is created for this one command and deleted afterwards. The command is killed when timeout_seconds runs out; the output it produced until then is returned with timed_out true.
+parameters:
+  - name: command
+    type: string
+    required: true
+    label:
+      en_US: Command
+    human_description:
+      en_US: The shell command to run, for example "pip install requests && python3 app.py".
+    llm_description: The shell command to run with sh -c in the sandbox. The sandbox runs Linux as root.
+    form: llm
+  - name: sandbox_id
+    type: string
+    required: false
+    label:
+      en_US: Sandbox ID
+    human_description:
+      en_US: The sandbox to run in. Leave empty to run in a temporary sandbox that is deleted afterwards.
+    llm_description: The sandbox_id returned by create_sandbox. Leave empty to use a temporary sandbox for this single command.
+    form: llm
+  - name: cwd
+    type: string
+    required: false
+    label:
+      en_US: Working Directory
+    human_description:
+      en_US: Directory to run the command in, for example /root/project. Defaults to /.
+    llm_description: Optional working directory, for example /root/project. It must exist. Defaults to /.
+    form: llm
+  - name: env_vars
+    type: string
+    required: false
+    label:
+      en_US: Environment Variables (JSON)
+    human_description:
+      en_US: 'Extra environment variables as a JSON object, for example {"DEBUG": "1"}.'
+    llm_description: 'Optional environment variables as a JSON object string, for example {"DEBUG": "1"}.'
+    form: llm
+  - name: timeout_seconds
+    type: number
+    required: false
+    default: 60
+    min: 1
+    max: 180
+    label:
+      en_US: Timeout (seconds)
+    human_description:
+      en_US: The command is killed after this many seconds. 1 to 180, default 60.
+    llm_description: Seconds before the command is killed, 1 to 180. Default 60.
+    form: llm
+extra:
+  python:
+    source: tools/run_command.py

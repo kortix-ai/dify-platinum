@@ -1,0 +1,53 @@
+identity:
+  name: create_browser
+  author: kortix-ai
+  label:
+    en_US: Create Browser
+description:
+  human:
+    en_US: Start a Platinum cloud Chromium and return its CDP URL (for Playwright, Puppeteer or any CDP client) and a live view link. The browser is deleted automatically after its maximum duration.
+  llm: Start a cloud Chromium browser on Platinum and return browser_id, cdp_url (a WebSocket URL that Playwright connect_over_cdp, Puppeteer or any Chrome DevTools Protocol client can drive) and live_view_url (a web page where a person can watch the browser). The cdp_url gives full control of the browser, so only pass it to code that needs it. The browser is deleted after max_duration_minutes; call delete_browser when you are done earlier.
+parameters:
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: Name
+    human_description:
+      en_US: Optional label for the browser, shown in the Platinum dashboard.
+    llm_description: Optional label for the browser, 1 to 64 characters.
+    form: llm
+  - name: start_url
+    type: string
+    required: false
+    label:
+      en_US: Start URL
+    human_description:
+      en_US: Optional http(s) page the browser opens before the tool returns.
+    llm_description: Optional http or https URL the browser opens before it is returned.
+    form: llm
+  - name: max_duration_minutes
+    type: number
+    required: false
+    default: 30
+    min: 1
+    max: 1440
+    label:
+      en_US: Maximum Duration (minutes)
+    human_description:
+      en_US: The browser is deleted this many minutes after it starts. 1 to 1440, default 30.
+    llm_description: Minutes until the browser is deleted automatically, 1 to 1440. Default 30.
+    form: llm
+  - name: headful
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Headful
+    human_description:
+      en_US: Run a real Chromium window on a virtual 1920x1080 screen instead of headless. Same price.
+    llm_description: true runs a real Chromium window instead of headless, for sites that check for a display. Default false.
+    form: llm
+extra:
+  python:
+    source: tools/create_browser.py

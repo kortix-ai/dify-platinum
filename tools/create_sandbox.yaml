@@ -1,0 +1,52 @@
+identity:
+  name: create_sandbox
+  author: kortix-ai
+  label:
+    en_US: Create Sandbox
+description:
+  human:
+    en_US: Create a Platinum sandbox (an isolated microVM) that later tool calls can reuse. It is deleted automatically when its lifetime ends.
+  llm: Create a Platinum sandbox, an isolated Linux microVM, and return its sandbox_id. Pass that sandbox_id to run_command, run_python, write_file and read_file to keep files and installed packages between calls. The sandbox is deleted automatically after ttl_minutes; call delete_sandbox when you are done with it earlier.
+parameters:
+  - name: template
+    type: string
+    required: false
+    label:
+      en_US: Template
+    human_description:
+      en_US: The template to boot, by name or id. Leave empty for Platinum's default template (pt-base, Debian with Python 3).
+    llm_description: Optional template name or id to boot. Leave empty for the default template pt-base (Debian with Python 3, runs as root).
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: Name
+    human_description:
+      en_US: Optional label for the sandbox, shown in the Platinum dashboard.
+    llm_description: Optional human-readable label for the sandbox.
+    form: llm
+  - name: ttl_minutes
+    type: number
+    required: false
+    default: 60
+    min: 1
+    max: 1440
+    label:
+      en_US: Lifetime (minutes)
+    human_description:
+      en_US: The sandbox is deleted this many minutes after it is created, whatever it is doing. 1 to 1440, default 60.
+    llm_description: Minutes until the sandbox is deleted automatically, 1 to 1440. Default 60.
+    form: llm
+  - name: region
+    type: string
+    required: false
+    label:
+      en_US: Region
+    human_description:
+      en_US: Optional Platinum region to run in, for example eu-west or us-east. Leave empty to let Platinum choose.
+    llm_description: Optional region id such as eu-west or us-east. Leave empty unless the user asks for a region.
+    form: llm
+extra:
+  python:
+    source: tools/create_sandbox.py
